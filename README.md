@@ -43,8 +43,15 @@ Every later `git push` redeploys the site.
 - Free Render services block email over SMTP, so alerts use Resend's web API. With Resend's test sender, set `NOTIFY_EMAIL` to the address of your Resend account.
 - After deploying, change `og:image` in `client/index.html` to the full URL (`https://your-site/og-image.jpg`) so link previews show your photo.
 
+## Deploy on Vercel (free, personal use)
+1. In MongoDB Atlas > Network Access, allow `0.0.0.0/0` (Vercel has no fixed IP), and use a long database password.
+2. Sign up at https://vercel.com with GitHub and choose the Hobby plan.
+3. Add New > Project > import this repository. Keep the root directory and settings as they are.
+4. Under Environment Variables add `MONGODB_URI` and `ADMIN_KEY`, plus any alert keys below.
+5. Deploy. Every later `git push` redeploys the site.
+
 ## Get an alert for each new message
-Put these in `server/.env` for your computer, and in Render > Environment for the live site. Restart the server after changing `.env`.
+Put these in `server/.env` for your computer, and in your host's environment variables for the live site. Restart the server after changing `.env`.
 
 **Email**
 1. Sign up at https://resend.com with the address that should receive alerts.

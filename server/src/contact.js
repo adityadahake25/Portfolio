@@ -29,7 +29,7 @@ router.post('/', limiter, async (req, res, next) => {
   if (mongoose.connection.readyState !== 1) return res.status(503).json({ error: 'The inbox is offline right now.' });
   try {
     await doc.save();
-    notify(doc); // not awaited: the visitor should not wait for alerts
+    await notify(doc); // serverless hosts stop work once the response is sent
     res.status(201).json({ ok: true });
   } catch (err) {
     next(err);
