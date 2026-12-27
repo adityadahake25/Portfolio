@@ -13,7 +13,10 @@ export default function Home() {
   const [filter, setFilter] = useState('All');
   const [copied, setCopied] = useState(false);
   const [expanded, setExpanded] = useState(keepExpanded);
-  const matching = projects.filter((p) => filter === 'All' || p.tags.includes(filter));
+  // Projects with screenshots come first, so cards in a row look alike.
+  const matching = projects
+    .filter((p) => filter === 'All' || p.tags.includes(filter))
+    .sort((a, b) => Boolean(b.images) - Boolean(a.images));
   const shown = expanded ? matching : matching.slice(0, FIRST);
 
   const toggle = () => {
@@ -107,6 +110,7 @@ export default function Home() {
           <div className="projects" id="project-list">
             {shown.map((p) => (
               <article className="card project" key={p.slug}>
+                {p.images && <img className="cover" src={p.images[0].src} alt="" loading="lazy" />}
                 <div className="mini-top">
                   <h3><Link to={`/work/${p.slug}`} className="stretch">{p.name}</Link></h3>
                   <ArrowUpRight aria-hidden="true" />

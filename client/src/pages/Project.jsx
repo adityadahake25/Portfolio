@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Github } from 'lucide-react';
 import { profile, projects } from '../data/portfolio';
+import Gallery from '../components/Gallery';
 
 export default function Project() {
   const { slug } = useParams();
@@ -29,6 +30,7 @@ export default function Project() {
         {p.demo && <a className="btn btn-primary" href={p.demo} target="_blank" rel="noreferrer">Live demo<ArrowUpRight size={16} /></a>}
         {p.code && <a className="btn btn-ghost" href={p.code} target="_blank" rel="noreferrer"><Github size={16} />Source code</a>}
       </div>
+      {p.images && <Gallery key={p.slug} images={p.images} name={p.name} />}
       {p.overview && <div className="prose overview">{p.overview.map((t) => <p key={t}>{t}</p>)}</div>}
       <div className="split detail">
         <div className="card">

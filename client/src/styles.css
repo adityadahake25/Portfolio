@@ -124,6 +124,15 @@ a.card:hover { border-color: var(--orange); transform: translateY(-3px); }
 .project:hover { border-color: var(--orange); transform: translateY(-3px); }
 .project .stretch::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
 .project:has(.stretch:focus-visible) { outline: 2px solid var(--orange); outline-offset: 3px; }
+.cover { width: calc(100% + 64px); max-width: none; margin: -32px -32px 24px; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-radius: var(--radius) var(--radius) 0 0; border-bottom: 1px solid var(--line); }
+.gallery { margin-top: 48px; }
+.shot { display: block; width: 100%; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--card); }
+.shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+.thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.thumbs button { border: 2px solid var(--line); border-radius: 14px; overflow: hidden; }
+.thumbs button[aria-pressed='true'] { border-color: var(--orange); }
+.thumbs img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+.gallery figcaption { margin-top: 10px; color: var(--muted); font-size: 0.92rem; }
 .repo-link { position: relative; z-index: 1; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; min-height: 36px; font-weight: 700; font-size: 0.85rem; color: var(--orange); }
 .repo-link:hover { text-decoration: underline; }
 .work-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
@@ -216,6 +225,7 @@ footer .brand { color: var(--text); }
   .stats div:nth-child(3) { border-left: 0; }
   .stats div:nth-child(n + 3) { border-top: 1px solid var(--line); }
   .card { padding: 24px; }
+  .cover { width: calc(100% + 48px); margin: -24px -24px 20px; }
   .navbar { padding-left: 20px; }
   .timeline li { grid-template-columns: 1fr; gap: 4px; padding-left: 30px; }
   .awards li { flex-direction: column; align-items: flex-start; }

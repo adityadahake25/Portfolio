@@ -80,6 +80,11 @@ export const projects = [
   },
   {
     slug: 'medichoice',
+    images: [
+      { src: '/projects/medichoice-1.webp', caption: 'Home page' },
+      { src: '/projects/medichoice-2.webp', caption: 'Hospital search and filters' },
+      { src: '/projects/medichoice-3.webp', caption: 'Side-by-side hospital comparison' },
+    ],
     name: 'MediChoice',
     kind: 'AI healthcare decision support',
     tags: ['AI', 'Full-stack'],
@@ -96,6 +101,11 @@ export const projects = [
   },
   {
     slug: 'wanderstay',
+    images: [
+      { src: '/projects/wanderstay-1.webp', caption: 'Listings by category' },
+      { src: '/projects/wanderstay-2.webp', caption: 'Property page with map' },
+      { src: '/projects/wanderstay-3.webp', caption: 'Create a new listing' },
+    ],
     name: 'WanderStay',
     kind: 'Travel and accommodation listings',
     tags: ['Full-stack'],
@@ -153,6 +163,11 @@ export const projects = [
   },
   {
     slug: 'cartiq',
+    images: [
+      { src: '/projects/cartiq-1.webp', caption: 'Home page' },
+      { src: '/projects/cartiq-2.webp', caption: 'Category page with filters' },
+      { src: '/projects/cartiq-3.webp', caption: 'Product grid' },
+    ],
     name: 'CartIQ',
     kind: 'E-commerce product discovery',
     tags: ['Full-stack'],
