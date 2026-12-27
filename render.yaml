@@ -19,3 +19,7 @@ services:
         sync: false
       - key: NOTIFY_EMAIL
         sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
