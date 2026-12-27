@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header';
+import BackToTop from './components/BackToTop';
+import useScrollReveal from './useScrollReveal';
 import CommandPalette from './components/CommandPalette';
 import Home from './pages/Home';
 import Project from './pages/Project';
@@ -10,6 +12,7 @@ import { profile } from './data/portfolio';
 export default function App() {
   const [palette, setPalette] = useState(false);
   const location = useLocation();
+  useScrollReveal(location.pathname);
 
   useEffect(() => {
     const id = location.hash.slice(1);
@@ -44,6 +47,7 @@ export default function App() {
           <span>{profile.role}, Java and MERN stack, {profile.location}</span>
         </div>
       </footer>
+      <BackToTop />
       <CommandPalette open={palette} onClose={() => setPalette(false)} />
     </>
   );
