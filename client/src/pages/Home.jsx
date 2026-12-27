@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, Download, Github, Linkedin, Mail, MapPin, Copy, Check } from 'lucide-react';
 import { about, achievements, codingProfiles, education, experience, exploring, journey, mindset, profile, projects, skills, stats } from '../data/portfolio';
 import Heading from '../components/Heading';
+import Marquee from '../components/Marquee';
 import ContactForm from '../components/ContactForm';
 
 const ext = { target: '_blank', rel: 'noreferrer' };
@@ -70,6 +71,8 @@ export default function Home() {
           </dl>
         </div>
       </section>
+
+      <Marquee />
 
       <section id="about">
         <div className="container">

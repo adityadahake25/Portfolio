@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header';
+import AutoScroll from './components/AutoScroll';
 import BackToTop from './components/BackToTop';
 import useScrollReveal from './useScrollReveal';
 import CommandPalette from './components/CommandPalette';
@@ -47,6 +48,7 @@ export default function App() {
           <span>{profile.role}, Java and MERN stack, {profile.location}</span>
         </div>
       </footer>
+      <AutoScroll />
       <BackToTop />
       <CommandPalette open={palette} onClose={() => setPalette(false)} />
     </>
