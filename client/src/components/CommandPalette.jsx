@@ -37,7 +37,7 @@ export default function CommandPalette({ open, onClose }) {
       <input autoFocus value={query} onKeyDown={onKeyDown} onChange={(e) => { setQuery(e.target.value); setIndex(0); }} placeholder="Jump to a section or project" aria-label="Search" />
       <ul>
         {results.map((a, i) => (
-          <li key={a.label}><button className={i === index ? 'selected' : ''} onClick={() => run(a)} onMouseEnter={() => setIndex(i)}>{a.label}</button></li>
+          <li key={a.label}><button ref={(el) => i === index && el?.scrollIntoView({ block: 'nearest' })} className={i === index ? 'selected' : ''} onClick={() => run(a)} onMouseEnter={() => setIndex(i)}>{a.label}</button></li>
         ))}
         {!results.length && <li className="empty">Nothing matches. Try “work” or “resume”.</li>}
       </ul>

@@ -23,12 +23,13 @@ export default function Project() {
     <article className="container page">
       <Link to="/#work" className="back"><ArrowLeft size={16} />All projects</Link>
       <h1>{p.name}</h1>
-      <p className="kind">{p.kind}</p>
+      <p className="kind">{p.kind}{p.type && `, ${p.type.toLowerCase()}`}</p>
       <p className="lead">{p.summary}</p>
       <div className="actions">
         {p.demo && <a className="btn btn-primary" href={p.demo} target="_blank" rel="noreferrer">Live demo<ArrowUpRight size={16} /></a>}
         {p.code && <a className="btn btn-ghost" href={p.code} target="_blank" rel="noreferrer"><Github size={16} />Source code</a>}
       </div>
+      {p.overview && <div className="prose overview">{p.overview.map((t) => <p key={t}>{t}</p>)}</div>}
       <div className="split detail">
         <div className="card">
           <h3>What I built</h3>
@@ -39,6 +40,19 @@ export default function Project() {
           <ul className="chips">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>
         </div>
       </div>
+      {(p.contribution || p.outcomes) && (
+        <div className="split extra">
+          {p.contribution && <div className="card"><h3>My contribution</h3><ul className="points">{p.contribution.map((t) => <li key={t}>{t}</li>)}</ul></div>}
+          {p.outcomes && <div className="card"><h3>Outcomes</h3><ul className="points">{p.outcomes.map((t) => <li key={t}>{t}</li>)}</ul></div>}
+        </div>
+      )}
+      {p.flow && (
+        <div className="card extra">
+          <h3>How it works</h3>
+          <ol className="points">{p.flow.map((t) => <li key={t}>{t}</li>)}</ol>
+          {p.formula && <p className="formula"><strong>{p.formula.text}</strong><br />{p.formula.note}</p>}
+        </div>
+      )}
       <Link to={`/work/${next.slug}`} className="card next">
         <span>Next project: <strong>{next.name}</strong></span><ArrowUpRight />
       </Link>

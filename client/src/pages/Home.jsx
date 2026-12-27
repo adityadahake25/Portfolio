@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Download, Github, Linkedin, Mail, MapPin, Copy, Check } from 'lucide-react';
-import { about, achievements, codingProfiles, education, experience, exploring, journey, mindset, moreProjects, profile, projects, skills, stats } from '../data/portfolio';
+import { about, achievements, codingProfiles, education, experience, exploring, journey, mindset, profile, projects, skills, stats } from '../data/portfolio';
 import Heading from '../components/Heading';
 import ContactForm from '../components/ContactForm';
 import GitHubRepos from '../components/GitHubRepos';
@@ -91,7 +91,7 @@ export default function Home() {
         <div className="container">
           <Heading label="Selected work" title="Projects that" accent="ship." />
           <div className="filters" role="group" aria-label="Filter projects">
-            {['All', 'AI', 'Full-stack'].map((f) => (
+            {['All', 'Full-stack', 'AI', 'Hardware', 'Frontend'].map((f) => (
               <button key={f} className={filter === f ? 'on' : ''} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>
             ))}
           </div>
@@ -101,17 +101,8 @@ export default function Home() {
                 <div className="mini-top"><h3>{p.name}</h3><ArrowUpRight /></div>
                 <p className="kind">{p.kind}</p>
                 <p className="summary">{p.summary}</p>
-                <ul className="chips">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>
+                <ul className="chips">{p.stack.slice(0, 6).map((s) => <li key={s}>{s}</li>)}</ul>
               </Link>
-            ))}
-          </div>
-          <h3 className="sub">More builds</h3>
-          <div className="grid cols-4">
-            {moreProjects.map((p) => (
-              <a key={p.name} className="card mini" href={p.url} {...ext}>
-                <div className="mini-top"><h4>{p.name}</h4><ArrowUpRight size={18} /></div>
-                <p>{p.text}</p>
-              </a>
             ))}
           </div>
           <GitHubRepos />

@@ -168,6 +168,10 @@ input:focus, textarea:focus { border-color: var(--orange); outline: none; }
 .back { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); margin-bottom: 32px; font-weight: 700; }
 .back:hover { color: var(--orange); }
 .detail { margin-top: 56px; }
+.overview { margin-top: 32px; }
+.extra { margin-top: var(--gap); }
+.formula { margin-top: 24px; color: var(--muted); }
+.formula strong { font: 700 1.4rem var(--display); color: var(--orange); }
 a.next { flex-direction: row; justify-content: space-between; align-items: center; margin-top: var(--gap); }
 .admin form { display: flex; gap: 12px; flex-wrap: wrap; margin: 32px 0; }
 .admin form input { max-width: 340px; }
