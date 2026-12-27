@@ -4,14 +4,23 @@ import { ArrowUpRight, Download, Github, Linkedin, Mail, MapPin, Copy, Check } f
 import { about, achievements, codingProfiles, education, experience, exploring, journey, mindset, profile, projects, skills, stats } from '../data/portfolio';
 import Heading from '../components/Heading';
 import ContactForm from '../components/ContactForm';
-import GitHubRepos from '../components/GitHubRepos';
 
 const ext = { target: '_blank', rel: 'noreferrer' };
+const FIRST = 6;
+let keepExpanded = false; // stays open when a visitor returns from a project page
 
 export default function Home() {
   const [filter, setFilter] = useState('All');
   const [copied, setCopied] = useState(false);
-  const shown = projects.filter((p) => filter === 'All' || p.tags.includes(filter));
+  const [expanded, setExpanded] = useState(keepExpanded);
+  const matching = projects.filter((p) => filter === 'All' || p.tags.includes(filter));
+  const shown = expanded ? matching : matching.slice(0, FIRST);
+
+  const toggle = () => {
+    keepExpanded = !expanded;
+    setExpanded(!expanded);
+    if (expanded) document.getElementById('work').scrollIntoView();
+  };
 
   useEffect(() => { document.title = `${profile.name} | ${profile.role}`; }, []);
 
@@ -95,17 +104,30 @@ export default function Home() {
               <button key={f} className={filter === f ? 'on' : ''} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>
             ))}
           </div>
-          <div className="projects">
+          <div className="projects" id="project-list">
             {shown.map((p) => (
-              <Link to={`/work/${p.slug}`} className="card project" key={p.slug}>
-                <div className="mini-top"><h3>{p.name}</h3><ArrowUpRight /></div>
+              <article className="card project" key={p.slug}>
+                <div className="mini-top">
+                  <h3><Link to={`/work/${p.slug}`} className="stretch">{p.name}</Link></h3>
+                  <ArrowUpRight aria-hidden="true" />
+                </div>
                 <p className="kind">{p.kind}</p>
                 <p className="summary">{p.summary}</p>
                 <ul className="chips">{p.stack.slice(0, 6).map((s) => <li key={s}>{s}</li>)}</ul>
-              </Link>
+                {p.code && (
+                  <a className="repo-link" href={p.code} {...ext} aria-label={`${p.name} code on GitHub`}><Github size={16} />GitHub</a>
+                )}
+              </article>
             ))}
           </div>
-          <GitHubRepos />
+          <div className="work-actions">
+            {matching.length > FIRST && (
+              <button className="btn btn-primary" onClick={toggle} aria-expanded={expanded} aria-controls="project-list">
+                {expanded ? 'Show fewer' : `View all ${matching.length} projects`}
+              </button>
+            )}
+            <a className="btn btn-ghost" href={profile.github} {...ext}><Github size={16} />More on GitHub</a>
+          </div>
         </div>
       </section>
 

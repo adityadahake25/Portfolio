@@ -120,6 +120,13 @@ a.card:hover { border-color: var(--orange); transform: translateY(-3px); }
 .filters button { border: 1px solid var(--line); border-radius: 99px; padding: 7px 20px; font-weight: 700; font-size: 0.85rem; color: var(--muted); }
 .filters button.on { background: var(--orange); border-color: var(--orange); color: #180b02; }
 .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--gap); }
+.project { position: relative; display: flex; flex-direction: column; transition: border-color 0.2s, transform 0.2s; }
+.project:hover { border-color: var(--orange); transform: translateY(-3px); }
+.project .stretch::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+.project:has(.stretch:focus-visible) { outline: 2px solid var(--orange); outline-offset: 3px; }
+.repo-link { position: relative; z-index: 1; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; min-height: 36px; font-weight: 700; font-size: 0.85rem; color: var(--orange); }
+.repo-link:hover { text-decoration: underline; }
+.work-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
 .project h3 { font-size: 2rem; text-transform: uppercase; }
 .project .summary { color: var(--muted); margin-top: 16px; flex: 1; }
 .kind { color: var(--orange); font-weight: 700; font-size: 0.9rem; margin-top: 6px; }
