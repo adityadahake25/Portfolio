@@ -55,6 +55,11 @@ export const skills = [
 export const projects = [
   {
     slug: 'findue',
+    images: [
+      { src: '/projects/findue-1.webp', caption: 'Landing page' },
+      { src: '/projects/findue-2.webp', caption: 'Workspace overview' },
+      { src: '/projects/findue-3.webp', caption: 'Company workspace' },
+    ],
     name: 'FinDue',
     kind: 'AI financial due diligence platform',
     tags: ['AI', 'Full-stack'],
@@ -122,6 +127,11 @@ export const projects = [
   },
   {
     slug: 'aquamonitor',
+    images: [
+      { src: '/projects/aquamonitor-1.webp', caption: 'Live water quality dashboard' },
+      { src: '/projects/aquamonitor-2.webp', caption: 'Hardware setup' },
+      { src: '/projects/aquamonitor-3.webp', caption: 'Farmer support schemes' },
+    ],
     name: 'AquaMonitor',
     kind: 'IoT aquaculture water quality monitoring',
     tags: ['Full-stack', 'Hardware'],
@@ -228,6 +238,10 @@ export const projects = [
   },
   {
     slug: 'spotify-ui-clone',
+    images: [
+      { src: '/projects/spotify-ui-clone-1.webp', caption: 'Home screen and player' },
+      { src: '/projects/spotify-ui-clone-2.webp', caption: 'Featured charts' },
+    ],
     name: 'Spotify UI Clone',
     kind: 'Frontend practice build',
     tags: ['Frontend'],
